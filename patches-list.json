@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.2.0-dev.3",
+  "version": "1.2.0-dev.4",
   "patches": [
     {
       "name": "Always show playlist shuffle",
-      "description": "Some YouTube playlists, such as your yearly Recap, open without a Shuffle button even though YouTube offers shuffle for them. This adds the missing Shuffle button. Mixes still play in order.",
+      "description": "Long playlists may take a while to start playing when shuffled.\nSome YouTube playlists, such as your yearly Recap, open without a Shuffle button even though YouTube offers shuffle for them. This adds the missing Shuffle button. Mixes still play in order.",
       "default": true,
       "category": null,
       "compatiblePackages": [

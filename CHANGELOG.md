@@ -1,3 +1,9 @@
+## [1.2.0-dev.4](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.2.0-dev.3...v1.2.0-dev.4) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* warn that shuffling long playlists can take a while ([6516fec](https://github.com/timtkdb/archivetune-microg-patches/commit/6516fec096d703c041abcee7e231a15689f0ce5d))
+
 ## [1.2.0-dev.3](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.2.0-dev.2...v1.2.0-dev.3) (2026-12-13)
 
 ### ✨ New Features
