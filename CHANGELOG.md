@@ -1,3 +1,9 @@
+## [1.2.0-dev.2](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2026-12-13)
+
+### ✨ New Features
+
+* add Disable gatekeeper patch (off by default, any version) ([e9d9ebc](https://github.com/timtkdb/archivetune-microg-patches/commit/e9d9ebc8a716bffea41c244891bc7efb73a2387b))
+
 ## [1.2.0-dev.1](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.1.0...v1.2.0-dev.1) (2026-12-13)
 
 ### ✨ New Features
