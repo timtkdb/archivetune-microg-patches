@@ -1,3 +1,9 @@
+## [1.2.0-dev.1](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.1.0...v1.2.0-dev.1) (2026-12-13)
+
+### ✨ New Features
+
+* add Disable forced updates patch ([c63e1fe](https://github.com/timtkdb/archivetune-microg-patches/commit/c63e1feeb25180ac8a8d439b5528271ff8e09d4c))
+
 ## [1.1.0](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.0.0...v1.1.0) (2026-12-13)
 
 ### ✨ New Features
