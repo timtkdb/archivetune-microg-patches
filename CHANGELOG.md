@@ -1,3 +1,9 @@
+## [1.2.0-dev.3](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.2.0-dev.2...v1.2.0-dev.3) (2026-12-13)
+
+### ✨ New Features
+
+* add Always show playlist shuffle patch ([303c8c4](https://github.com/timtkdb/archivetune-microg-patches/commit/303c8c4009331e59d861b0cb15796a9d700143b2))
+
 ## [1.2.0-dev.2](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2026-12-13)
 
 ### ✨ New Features

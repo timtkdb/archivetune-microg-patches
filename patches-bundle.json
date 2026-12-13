@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-13T20:05:19",
-  "description": "## [1.2.0-dev.2](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2026-12-13)\n\n### ✨ New Features\n\n* add Disable gatekeeper patch (off by default, any version) ([e9d9ebc](https://github.com/timtkdb/archivetune-microg-patches/commit/e9d9ebc8a716bffea41c244891bc7efb73a2387b))",
-  "download_url": "https://github.com/timtkdb/archivetune-microg-patches/releases/download/v1.2.0-dev.2/patches-1.2.0-dev.2.mpp",
+  "created_at": "2026-12-13T22:02:18",
+  "description": "## [1.2.0-dev.3](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.2.0-dev.2...v1.2.0-dev.3) (2026-12-13)\n\n### ✨ New Features\n\n* add Always show playlist shuffle patch ([303c8c4](https://github.com/timtkdb/archivetune-microg-patches/commit/303c8c4009331e59d861b0cb15796a9d700143b2))",
+  "download_url": "https://github.com/timtkdb/archivetune-microg-patches/releases/download/v1.2.0-dev.3/patches-1.2.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.2.0-dev.2"
+  "version": "1.2.0-dev.3"
 }

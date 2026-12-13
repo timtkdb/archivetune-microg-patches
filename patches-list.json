@@ -1,7 +1,34 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.2.0-dev.2",
+  "version": "1.2.0-dev.3",
   "patches": [
+    {
+      "name": "Always show playlist shuffle",
+      "description": "Some YouTube playlists, such as your yearly Recap, open without a Shuffle button even though YouTube offers shuffle for them. This adds the missing Shuffle button. Mixes still play in order.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "moe.rukamori.archivetune",
+          "name": "ArchiveTune",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#6750A4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "16.1.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
     {
       "name": "Automatic re-login",
       "description": "When your saved session stops working and ArchiveTune asks you to log in again, signs in again automatically with the microG account you used last time, without showing the account picker, and keeps your brand account selected. Falls back to the picker if microG needs you.",
