@@ -42,6 +42,12 @@ until you update. A patched app cannot install the official update over itself, 
 keeps the normal "update available" notice, so you still hear about new versions, but never makes an update
 mandatory. To actually update, patch the new version once these patches support it.
 
+**Disable gatekeeper** (off by default): ArchiveTune contains a "gatekeeper" that can cut off all of the app's
+internet access when ArchiveTune's server does not approve the app. Current releases build it switched off, so
+you do not need this today. Turn it on if a future release switches the gatekeeper on and the app stops
+connecting with "Connection blocked by ArchiveTune Remote". It is not tied to one app version and applies as long
+as that message stays the same.
+
 ### Requirements
 
 - ArchiveTune **16.1.0**, official release APK. Older versions are not supported (15.1.0 also has a bug that
@@ -102,6 +108,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | Brand accounts | Makes `YouTube.booleanValue(JsonObject, String)` return no value for the key `hasChannel`, so the app's existing `?: true` default applies. |
 | Automatic re-login | When ArchiveTune opens login recovery for a song, asks microG for a sign-in for the remembered account without any screen. A hook in `PlaybackAuthState.normalized()` remembers the current identity (`dataSyncId`) and, during a re-login only, swaps the main account back to the brand account of the same Google account. |
 | Disable forced updates | Sets `isMandatory` to false in the constructor of `AppUpdateRelease`, the only place the app stores it. Every forced-update screen, and the app's sticky "update required" lock, depends on that flag. `isUpdateAvailable` is untouched. |
+| Disable gatekeeper | Finds the network interceptor by its "Connection blocked by ArchiveTune Remote" message and overwrites the result of its `connectionBlocked.get()` check with false, so it always lets requests through. The `GATEKEEPER_ENABLED` switch itself is a build-time constant and does not exist in the compiled app. |
 
 Fingerprints match by names and string literals only. ArchiveTune's release builds are optimized by R8 (lambdas merged
 into switch classes, methods moved into unrelated classes, most of OkHttp stripped), so nothing depends on lambda
