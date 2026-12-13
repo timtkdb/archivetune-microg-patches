@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.0.0...v1.1.0) (2026-12-13)
+
+### ✨ New Features
+
+* support ArchiveTune 16.1.0 and add automatic re-login ([6fd370b](https://github.com/timtkdb/archivetune-microg-patches/commit/6fd370b8554455d6b4abe9cd4992eff05099e2b7))
+
 ## [1.1.0-dev.1](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.0.0...v1.1.0-dev.1) (2026-12-13)
 
 ### ✨ New Features
