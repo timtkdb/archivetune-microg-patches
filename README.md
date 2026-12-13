@@ -37,6 +37,11 @@ account). If microG needs you, the account was removed, or it already tried in t
 normal picker instead. Tapping Login yourself always shows the picker. It remembers the account from your next
 microG sign-in, so after updating, sign in once through the picker.
 
+**Disable forced updates**: once you are two or more versions behind, ArchiveTune locks you on its update screen
+until you update. A patched app cannot install the official update over itself, so that screen is a dead end. This
+keeps the normal "update available" notice, so you still hear about new versions, but never makes an update
+mandatory. To actually update, patch the new version once these patches support it.
+
 ### Requirements
 
 - ArchiveTune **16.1.0**, official release APK. Older versions are not supported (15.1.0 also has a bug that
@@ -95,6 +100,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | Extension | Shows microG's picker, asks microG for a `weblogin:` token (microG returns a sign-in URL), loads it in the WebView, falls back to the original page on failure. The URL is a one-time credential and is never logged. |
 | Brand accounts | Makes `YouTube.booleanValue(JsonObject, String)` return no value for the key `hasChannel`, so the app's existing `?: true` default applies. |
 | Automatic re-login | When ArchiveTune opens login recovery for a song, asks microG for a sign-in for the remembered account without any screen. A hook in `PlaybackAuthState.normalized()` remembers the current identity (`dataSyncId`) and, during a re-login only, swaps the main account back to the brand account of the same Google account. |
+| Disable forced updates | Sets `isMandatory` to false in the constructor of `AppUpdateRelease`, the only place the app stores it. Every forced-update screen, and the app's sticky "update required" lock, depends on that flag. `isUpdateAvailable` is untouched. |
 
 Fingerprints match by names and string literals only. ArchiveTune's release builds are optimized by R8 (lambdas merged
 into switch classes, methods moved into unrelated classes, most of OkHttp stripped), so nothing depends on lambda
