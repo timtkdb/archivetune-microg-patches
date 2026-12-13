@@ -48,7 +48,9 @@ you do not need this today. Turn it on if a future release switches the gatekeep
 connecting with "Connection blocked by ArchiveTune Remote". It is not tied to one app version and applies as long
 as that message stays the same.
 
-**Always show playlist shuffle**: some YouTube playlists, such as your yearly Recap, open without a Shuffle button
+**Always show playlist shuffle**: long playlists may take a while to start playing when shuffled.
+
+Some YouTube playlists, such as your yearly Recap, open without a Shuffle button
 even though YouTube offers "Shuffle play" for them. ArchiveTune only checks the first entry of the playlist's menu
 for it. This adds the missing button. ArchiveTune's shuffle loads the whole playlist and shuffles it on your phone,
 so it works the same as on other playlists. Mixes still play in order, as before. The "Start mix" button may also

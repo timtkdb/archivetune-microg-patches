@@ -12,8 +12,9 @@ private const val EXTENSION_CLASS = "Lapp/archivetune/microg/extension/PlaylistS
 @Suppress("unused")
 val playlistShufflePatch = patch(
     name = "Always show playlist shuffle",
-    description = "Some YouTube playlists, such as your yearly Recap, open without a Shuffle button even though " +
-        "YouTube offers shuffle for them. This adds the missing Shuffle button. Mixes still play in order.",
+    description = "Long playlists may take a while to start playing when shuffled.\n" +
+        "Some YouTube playlists, such as your yearly Recap, open without a Shuffle button even though YouTube " +
+        "offers shuffle for them. This adds the missing Shuffle button. Mixes still play in order.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_ARCHIVETUNE)
