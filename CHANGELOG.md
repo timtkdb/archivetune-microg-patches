@@ -1,3 +1,9 @@
+## [1.3.0-dev.3](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.3.0-dev.2...v1.3.0-dev.3) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* keep the login page from jumping to the YouTube Music app (Vivi Music) ([cd1ef66](https://github.com/timtkdb/archivetune-microg-patches/commit/cd1ef66bd44f1f59257aace54db805b40f86c6d7))
+
 ## [1.3.0-dev.2](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.3.0-dev.1...v1.3.0-dev.2) (2026-12-14)
 
 ### 🐛 Bug Fixes
