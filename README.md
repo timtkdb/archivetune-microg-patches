@@ -67,6 +67,10 @@ them. On Vivi Music's login screen microG's account picker appears, and once you
 - For a brand account, first switch to it with the account menu on the page, then tap the check mark. This is
   Vivi Music's own brand account support, so no extra patch is needed.
 
+The patch also turns on web storage for the login page. Vivi Music 7.0.4 leaves it off, which makes Google's
+sign-in page load mostly blank and the YouTube Music page flicker constantly with an account button that cannot
+be tapped.
+
 ### Requirements
 
 - ArchiveTune **16.1.0**, official release APK. Older versions are not supported (15.1.0 also has a bug that
