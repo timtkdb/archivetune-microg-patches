@@ -1,3 +1,9 @@
+## [1.3.0-dev.1](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.2.0...v1.3.0-dev.1) (2026-12-14)
+
+### ✨ New Features
+
+* support Vivi Music in Sign in with microG ([0933ed5](https://github.com/timtkdb/archivetune-microg-patches/commit/0933ed55bce7503260c15bce003c3bcc3d54e45d))
+
 ## [1.2.0](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.1.0...v1.2.0) (2026-12-14)
 
 ### ✨ New Features
