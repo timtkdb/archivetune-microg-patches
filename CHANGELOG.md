@@ -1,3 +1,9 @@
+## [1.3.0-dev.2](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.3.0-dev.1...v1.3.0-dev.2) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* enable web storage on the login page (Vivi Music) ([bd2b918](https://github.com/timtkdb/archivetune-microg-patches/commit/bd2b918ebefd3019f239a25634018ad5fc5d54b6))
+
 ## [1.3.0-dev.1](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.2.0...v1.3.0-dev.1) (2026-12-14)
 
 ### ✨ New Features
