@@ -37,6 +37,25 @@ account). If microG needs you, the account was removed, or it already tried in t
 normal picker instead. Tapping Login yourself always shows the picker. It remembers the account from your next
 microG sign-in, so after updating, sign in once through the picker.
 
+**Disable forced updates**: once you are two or more versions behind, ArchiveTune locks you on its update screen
+until you update. A patched app cannot install the official update over itself, so that screen is a dead end. This
+keeps the normal "update available" notice, so you still hear about new versions, but never makes an update
+mandatory. To actually update, patch the new version once these patches support it.
+
+**Disable gatekeeper** (off by default): ArchiveTune contains a "gatekeeper" that can cut off all of the app's
+internet access when ArchiveTune's server does not approve the app. Current releases build it switched off, so
+you do not need this today. Turn it on if a future release switches the gatekeeper on and the app stops
+connecting with "Connection blocked by ArchiveTune Remote". It is not tied to one app version and applies as long
+as that message stays the same.
+
+**Always show playlist shuffle**: long playlists may take a while to start playing when shuffled.
+
+Some YouTube playlists, such as your yearly Recap, open without a Shuffle button
+even though YouTube offers "Shuffle play" for them. ArchiveTune only checks the first entry of the playlist's menu
+for it. This adds the missing button. ArchiveTune's shuffle loads the whole playlist and shuffles it on your phone,
+so it works the same as on other playlists. Mixes still play in order, as before. The "Start mix" button may also
+appear on those playlists; it does the same as Shuffle.
+
 ### Requirements
 
 - ArchiveTune **16.1.0**, official release APK. Older versions are not supported (15.1.0 also has a bug that
@@ -64,9 +83,9 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.1.0](https://github.com/timtkdb/archivetune-microg-patches/releases/tag/v1.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;3 patches total
+> **[v1.2.0-dev.4](https://github.com/timtkdb/archivetune-microg-patches/releases/tag/v1.2.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;6 patches total
 <details open>
-<summary>📦 ArchiveTune&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
+<summary>📦 ArchiveTune&nbsp;&nbsp;•&nbsp;&nbsp;6 patches</summary>
 <br>
 
 **Package name:** `moe.rukamori.archivetune`
@@ -78,7 +97,10 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [Always show playlist shuffle](#always-show-playlist-shuffle) | Long playlists may take a while to start playing when shuffled.<br>Some YouTube playlists, such as your yearly Recap, open without a Shuffle button even though YouTube offers shuffle for them. This adds the missing Shuffle button. Mixes still play in order. |  |
 | [Automatic re-login](#automatic-re-login) | When your saved session stops working and ArchiveTune asks you to log in again, signs in again automatically with the microG account you used last time, without showing the account picker, and keeps your brand account selected. Falls back to the picker if microG needs you. |  |
+| [Disable forced updates](#disable-forced-updates) | ArchiveTune locks you on its update screen once you are two or more versions behind. A patched app cannot install the official update over itself, so that screen is a dead end. This keeps the normal update notice but never makes an update mandatory. |  |
+| [Disable gatekeeper](#disable-gatekeeper) | ArchiveTune contains a "gatekeeper" that can cut off all of the app's internet access when its server does not approve the app (for example a modified or outdated build). It is switched off in current releases. This makes its network block do nothing, in case a future release switches it on. Not tied to one app version: it applies as long as the gatekeeper's error text stays the same. |  |
 | [Show all brand accounts](#show-all-brand-accounts) | ArchiveTune's account switcher hides every account that YouTube reports as having no YouTube channel. Music-only brand accounts usually have none, so they never show up under "YouTube channels" in the account menu. This makes them show up. |  |
 | [Sign in with microG](#sign-in-with-microg) | Sign in with an account from microG (GmsCore) instead of typing a Google password. microG signs the login page in as the chosen account, then ArchiveTune's normal login flow runs, including YouTube Music's own main/brand account switcher. |  |
 
@@ -95,6 +117,9 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | Extension | Shows microG's picker, asks microG for a `weblogin:` token (microG returns a sign-in URL), loads it in the WebView, falls back to the original page on failure. The URL is a one-time credential and is never logged. |
 | Brand accounts | Makes `YouTube.booleanValue(JsonObject, String)` return no value for the key `hasChannel`, so the app's existing `?: true` default applies. |
 | Automatic re-login | When ArchiveTune opens login recovery for a song, asks microG for a sign-in for the remembered account without any screen. A hook in `PlaybackAuthState.normalized()` remembers the current identity (`dataSyncId`) and, during a re-login only, swaps the main account back to the brand account of the same Google account. |
+| Disable forced updates | Sets `isMandatory` to false in the constructor of `AppUpdateRelease`, the only place the app stores it. Every forced-update screen, and the app's sticky "update required" lock, depends on that flag. `isUpdateAvailable` is untouched. |
+| Disable gatekeeper | Finds the network interceptor by its "Connection blocked by ArchiveTune Remote" message and overwrites the result of its `connectionBlocked.get()` check with false, so it always lets requests through. The `GATEKEEPER_ENABLED` switch itself is a build-time constant and does not exist in the compiled app. |
+| Always show playlist shuffle | Right after `YouTube.playlist()` builds the page's `PlaylistItem`, the extension checks it. If it has no shuffle option and is not a mix (`RD...`), it fills one in for the same playlist with YouTube Music's standard shuffle parameters. Other lists in the app are not touched. |
 
 Fingerprints match by names and string literals only. ArchiveTune's release builds are optimized by R8 (lambdas merged
 into switch classes, methods moved into unrelated classes, most of OkHttp stripped), so nothing depends on lambda

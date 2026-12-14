@@ -15,4 +15,18 @@ object Constants {
             AppTarget(version = "16.1.0"),
         ),
     )
+
+    /**
+     * Any ArchiveTune version. Only for patches whose fingerprints rely on nothing but text the app itself shows
+     * and plain Java calls, so they keep matching across versions until that text changes.
+     */
+    val COMPATIBILITY_ARCHIVETUNE_ANY_VERSION = Compatibility(
+        name = "ArchiveTune",
+        packageName = "moe.rukamori.archivetune",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x6750A4,
+        targets = listOf(
+            AppTarget(version = null),
+        ),
+    )
 }
