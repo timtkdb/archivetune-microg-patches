@@ -2,8 +2,7 @@
 
 [Morphe](https://github.com/MorpheApp) patches for [ArchiveTune](https://github.com/rukamori/ArchiveTune) that add
 sign-in through [microG-RE](https://github.com/MorpheApp/MicroG-RE), sign you in again automatically when the session
-expires, and make brand accounts selectable. The microG sign-in also works on
-[Vivi Music](https://github.com/vivizzz007/vivi-music).
+expires, and make brand accounts selectable.
 
 > Unofficial. Not affiliated with or endorsed by ArchiveTune, Morphe, ReVanced, microG or Google.
 > These patches do not bypass authentication: you still sign in to your own Google account, only the
@@ -57,28 +56,10 @@ for it. This adds the missing button. ArchiveTune's shuffle loads the whole play
 so it works the same as on other playlists. Mixes still play in order, as before. The "Start mix" button may also
 appear on those playlists; it does the same as Shuffle.
 
-### Vivi Music
-
-[Vivi Music](https://github.com/vivizzz007/vivi-music) uses the same Google web login, so **Sign in with microG**
-also works on it. It is the only patch for Vivi Music; the others are ArchiveTune-only and Morphe Manager hides
-them. On Vivi Music's login screen microG's account picker appears, and once you land on YouTube Music:
-
-- For your main account, tap the check mark.
-- For a brand account, first switch to it with the account menu on the page, then tap the check mark. This is
-  Vivi Music's own brand account support, so no extra patch is needed.
-
-The patch also fixes two problems with Vivi Music 7.0.4's login page:
-
-- It turns on web storage, which Vivi Music leaves off. Without it Google's sign-in page loads mostly blank.
-- It stops the YouTube Music page from jumping to the YouTube Music app or its Play Store page. Without this the
-  page can keep bouncing back and forth (constant flicker, an account button that cannot be tapped), and
-  confirming at the wrong moment fails with "Login failed".
-
 ### Requirements
 
 - ArchiveTune **16.1.0**, official release APK. Older versions are not supported (15.1.0 also has a bug that
   makes brand accounts fail with "No stream available", fixed by ArchiveTune in 16.0.0).
-- Or Vivi Music **7.0.4**, from its GitHub releases or IzzyOnDroid.
 - [microG-RE](https://github.com/MorpheApp/MicroG-RE) (package `app.revanced.android.gms`) with your Google account added.
 - Morphe Manager.
 
@@ -86,8 +67,8 @@ The patch also fixes two problems with Vivi Music 7.0.4's login page:
 
 - The session is still a web cookie, so it can expire. With "Automatic re-login" that happens without you
   doing anything; without it, re-login is one tap in microG instead of a password.
-- Each listed version is checked against its real release APKs (ArchiveTune FOSS and GMS; Vivi Music GitHub and
-  IzzyOnDroid) before release. Day-to-day use is tested on the ArchiveTune FOSS universal APK.
+- Each listed version is checked against its real FOSS and GMS release APKs before release. Day-to-day use is
+  tested on the FOSS universal APK.
 - Versions newer than those listed are untested. If a patch fails with "Failed to match the fingerprint", the
   app changed that code.
 
@@ -102,7 +83,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.3.0-dev.3](https://github.com/timtkdb/archivetune-microg-patches/releases/tag/v1.3.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;7 patches total
+> **[v1.2.0](https://github.com/timtkdb/archivetune-microg-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;6 patches total
 <details open>
 <summary>📦 ArchiveTune&nbsp;&nbsp;•&nbsp;&nbsp;6 patches</summary>
 <br>
@@ -121,24 +102,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | [Disable forced updates](#disable-forced-updates) | ArchiveTune locks you on its update screen once you are two or more versions behind. A patched app cannot install the official update over itself, so that screen is a dead end. This keeps the normal update notice but never makes an update mandatory. |  |
 | [Disable gatekeeper](#disable-gatekeeper) | ArchiveTune contains a "gatekeeper" that can cut off all of the app's internet access when its server does not approve the app (for example a modified or outdated build). It is switched off in current releases. This makes its network block do nothing, in case a future release switches it on. Not tied to one app version: it applies as long as the gatekeeper's error text stays the same. |  |
 | [Show all brand accounts](#show-all-brand-accounts) | ArchiveTune's account switcher hides every account that YouTube reports as having no YouTube channel. Music-only brand accounts usually have none, so they never show up under "YouTube channels" in the account menu. This makes them show up. |  |
-| [Sign in with microG](#sign-in-with-microg) | Sign in with an account from microG (GmsCore) instead of typing a Google password. microG signs the login page in as the chosen account, then the app's normal login flow runs. In Vivi Music, switch to a brand account on the page before tapping the check mark if you want one. |  |
-
-</details>
-
-<details open>
-<summary>📦 Vivi Music&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
-<br>
-
-**Package name:** `com.vivi.vivimusic`
-
-**🎯 Supported versions:**
-
-| 7.0.4 |
-| :---: |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Sign in with microG](#sign-in-with-microg) | Sign in with an account from microG (GmsCore) instead of typing a Google password. microG signs the login page in as the chosen account, then the app's normal login flow runs. In Vivi Music, switch to a brand account on the page before tapping the check mark if you want one. |  |
+| [Sign in with microG](#sign-in-with-microg) | Sign in with an account from microG (GmsCore) instead of typing a Google password. microG signs the login page in as the chosen account, then ArchiveTune's normal login flow runs, including YouTube Music's own main/brand account switcher. |  |
 
 </details>
 

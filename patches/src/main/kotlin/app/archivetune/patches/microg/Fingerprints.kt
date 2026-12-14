@@ -11,10 +11,6 @@ import app.morphe.patcher.string
  * one method in both. The APK is R8-optimized: names survive (-dontobfuscate) but lambdas are merged into
  * switch-based classes (this one lives in QueueKt$$ExternalSyntheticLambda5.invoke), so never match on the
  * defining class of a lambda.
- *
- * Vivi Music 7.0.4 (GitHub and IzzyOnDroid FOSS APKs) has the same code in its LoginScreen.kt and the same compiled
- * shape (`invoke-virtual {v1, v0}, WebView->loadUrl`), but its classes are obfuscated (Lcc; / Lyb;), which is one
- * more reason the fingerprint uses only the URL and the framework call.
  */
 
 /**

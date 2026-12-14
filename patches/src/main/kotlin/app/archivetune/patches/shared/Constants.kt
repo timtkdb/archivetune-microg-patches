@@ -17,21 +17,6 @@ object Constants {
     )
 
     /**
-     * Vivi Music (com.vivi.vivimusic), another InnerTube-based player with the same Google web login. Checked against
-     * its GitHub and IzzyOnDroid (FOSS) release APKs. Its code is obfuscated, so only patches whose fingerprints use
-     * text and Android framework calls (never app class names) can support it.
-     */
-    val COMPATIBILITY_VIVI_MUSIC = Compatibility(
-        name = "Vivi Music",
-        packageName = "com.vivi.vivimusic",
-        apkFileType = ApkFileType.APK,
-        appIconColor = 0xED5564,
-        targets = listOf(
-            AppTarget(version = "7.0.4"),
-        ),
-    )
-
-    /**
      * Any ArchiveTune version. Only for patches whose fingerprints rely on nothing but text the app itself shows
      * and plain Java calls, so they keep matching across versions until that text changes.
      */

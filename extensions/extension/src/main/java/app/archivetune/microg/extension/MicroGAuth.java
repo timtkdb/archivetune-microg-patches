@@ -7,7 +7,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.util.Log;
-import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.widget.Toast;
 
@@ -66,8 +65,6 @@ public final class MicroGAuth {
     // ------------------------------------------------------------------------------------------
 
     public static void loadLogin(WebView webView, String originalUrl) {
-        enableWebStorage(webView);
-        LoginWebViewGuard.install(webView);
         Context context = webView.getContext();
         if (findAccountType(context) == null) {
             Toast.makeText(context, "microG not found. Using Google web sign-in.", Toast.LENGTH_LONG).show();
@@ -80,24 +77,6 @@ public final class MicroGAuth {
 
         if (AutoRelogin.tryStart(context, originalUrl, findAccountType(context))) return;
         startPicker(context);
-    }
-
-    /**
-     * Google's sign-in page and the YouTube Music website both need web storage (localStorage). Vivi Music 7.0.4
-     * creates its Google login WebView without it, so Google's page stays mostly blank and YouTube Music keeps
-     * failing and redrawing (constant flicker, account button not tappable). ArchiveTune already turns it on, so
-     * this changes nothing there. Runs before anything is loaded, which is when the setting takes effect.
-     */
-    static void enableWebStorage(WebView webView) {
-        try {
-            WebSettings settings = webView.getSettings();
-            if (!settings.getDomStorageEnabled()) {
-                settings.setDomStorageEnabled(true);
-                Log.i(TAG, "enabled web storage for the login page");
-            }
-        } catch (Throwable t) {
-            Log.w(TAG, "could not enable web storage", t);
-        }
     }
 
     /** Shows microG's account picker for the pending login. */
