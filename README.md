@@ -67,9 +67,12 @@ them. On Vivi Music's login screen microG's account picker appears, and once you
 - For a brand account, first switch to it with the account menu on the page, then tap the check mark. This is
   Vivi Music's own brand account support, so no extra patch is needed.
 
-The patch also turns on web storage for the login page. Vivi Music 7.0.4 leaves it off, which makes Google's
-sign-in page load mostly blank and the YouTube Music page flicker constantly with an account button that cannot
-be tapped.
+The patch also fixes two problems with Vivi Music 7.0.4's login page:
+
+- It turns on web storage, which Vivi Music leaves off. Without it Google's sign-in page loads mostly blank.
+- It stops the YouTube Music page from jumping to the YouTube Music app or its Play Store page. Without this the
+  page can keep bouncing back and forth (constant flicker, an account button that cannot be tapped), and
+  confirming at the wrong moment fails with "Login failed".
 
 ### Requirements
 

@@ -67,6 +67,7 @@ public final class MicroGAuth {
 
     public static void loadLogin(WebView webView, String originalUrl) {
         enableWebStorage(webView);
+        LoginWebViewGuard.install(webView);
         Context context = webView.getContext();
         if (findAccountType(context) == null) {
             Toast.makeText(context, "microG not found. Using Google web sign-in.", Toast.LENGTH_LONG).show();
