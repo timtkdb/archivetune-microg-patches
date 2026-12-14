@@ -1,6 +1,7 @@
 package app.archivetune.patches.microg
 
 import app.archivetune.patches.shared.Constants.COMPATIBILITY_ARCHIVETUNE
+import app.archivetune.patches.shared.Constants.COMPATIBILITY_VIVI_MUSIC
 import app.archivetune.patches.shared.archiveTuneExtensionPatch
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -53,11 +54,13 @@ private fun redirectInvokeToExtension(
 val microGLoginPatch = patch(
     name = "Sign in with microG",
     description = "Sign in with an account from microG (GmsCore) instead of typing a Google password. " +
-        "microG signs the login page in as the chosen account, then ArchiveTune's normal login flow " +
-        "runs, including YouTube Music's own main/brand account switcher.",
+        "microG signs the login page in as the chosen account, then the app's normal login flow runs. " +
+        "In Vivi Music, switch to a brand account on the page before tapping the check mark if you want one.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_ARCHIVETUNE)
+    // The login hook matches only Google's sign-in address and WebView.loadUrl, never app class names, so it also
+    // works on Vivi Music, whose code is obfuscated. Checked against each listed app's real release APKs.
+    compatibleWith(COMPATIBILITY_ARCHIVETUNE, COMPATIBILITY_VIVI_MUSIC)
     dependsOn(archiveTuneExtensionPatch)
 
     execute {
@@ -89,8 +92,9 @@ val microGLoginPatch = patch(
         // 2. Login screen: instead of loading the Google sign-in page into the WebView, hand the WebView
         //    to the extension. It shows microG's account picker, asks microG for a "weblogin:" sign-in URL
         //    for that account and loads it in the WebView. The WebView ends up signed in as that account on
-        //    music.youtube.com with real cookies, and ArchiveTune's own cookie capture and completeLogin()
-        //    run unchanged. Falls back to the original Google page if microG is missing or refuses.
+        //    music.youtube.com with real cookies, and the app's own cookie capture runs unchanged (ArchiveTune's
+        //    completeLogin(), Vivi Music's check-mark confirmation). Falls back to the original Google page if
+        //    microG is missing or refuses.
         //
         //    webView.loadUrl(url)  ->  MicroGAuth.loadLogin(webView, url)
         redirectInvokeToExtension(

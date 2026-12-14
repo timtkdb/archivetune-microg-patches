@@ -2,7 +2,8 @@
 
 [Morphe](https://github.com/MorpheApp) patches for [ArchiveTune](https://github.com/rukamori/ArchiveTune) that add
 sign-in through [microG-RE](https://github.com/MorpheApp/MicroG-RE), sign you in again automatically when the session
-expires, and make brand accounts selectable.
+expires, and make brand accounts selectable. The microG sign-in also works on
+[Vivi Music](https://github.com/vivizzz007/vivi-music).
 
 > Unofficial. Not affiliated with or endorsed by ArchiveTune, Morphe, ReVanced, microG or Google.
 > These patches do not bypass authentication: you still sign in to your own Google account, only the
@@ -56,10 +57,21 @@ for it. This adds the missing button. ArchiveTune's shuffle loads the whole play
 so it works the same as on other playlists. Mixes still play in order, as before. The "Start mix" button may also
 appear on those playlists; it does the same as Shuffle.
 
+### Vivi Music
+
+[Vivi Music](https://github.com/vivizzz007/vivi-music) uses the same Google web login, so **Sign in with microG**
+also works on it. It is the only patch for Vivi Music; the others are ArchiveTune-only and Morphe Manager hides
+them. On Vivi Music's login screen microG's account picker appears, and once you land on YouTube Music:
+
+- For your main account, tap the check mark.
+- For a brand account, first switch to it with the account menu on the page, then tap the check mark. This is
+  Vivi Music's own brand account support, so no extra patch is needed.
+
 ### Requirements
 
 - ArchiveTune **16.1.0**, official release APK. Older versions are not supported (15.1.0 also has a bug that
   makes brand accounts fail with "No stream available", fixed by ArchiveTune in 16.0.0).
+- Or Vivi Music **7.0.4**, from its GitHub releases or IzzyOnDroid.
 - [microG-RE](https://github.com/MorpheApp/MicroG-RE) (package `app.revanced.android.gms`) with your Google account added.
 - Morphe Manager.
 
@@ -67,8 +79,8 @@ appear on those playlists; it does the same as Shuffle.
 
 - The session is still a web cookie, so it can expire. With "Automatic re-login" that happens without you
   doing anything; without it, re-login is one tap in microG instead of a password.
-- Each listed version is checked against its real FOSS and GMS release APKs before release. Day-to-day use is
-  tested on the FOSS universal APK.
+- Each listed version is checked against its real release APKs (ArchiveTune FOSS and GMS; Vivi Music GitHub and
+  IzzyOnDroid) before release. Day-to-day use is tested on the ArchiveTune FOSS universal APK.
 - Versions newer than those listed are untested. If a patch fails with "Failed to match the fingerprint", the
   app changed that code.
 
