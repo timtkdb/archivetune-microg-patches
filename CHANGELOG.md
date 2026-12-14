@@ -1,3 +1,9 @@
+## [1.3.0-dev.4](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.3.0-dev.3...v1.3.0-dev.4) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* remove Vivi Music support for now ([98e9efb](https://github.com/timtkdb/archivetune-microg-patches/commit/98e9efbbdfa3fcf3cabe3bb5b69e557aed6273c8))
+
 ## [1.3.0-dev.3](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.3.0-dev.2...v1.3.0-dev.3) (2026-12-14)
 
 ### 🐛 Bug Fixes
