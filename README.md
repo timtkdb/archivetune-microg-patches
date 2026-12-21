@@ -56,6 +56,13 @@ for it. This adds the missing button. ArchiveTune's shuffle loads the whole play
 so it works the same as on other playlists. Mixes still play in order, as before. The "Start mix" button may also
 appear on those playlists; it does the same as Shuffle.
 
+**Custom app name** (off by default): changes the name under the app icon and in the system's app list, so the
+patched app is easy to tell apart from the official one on any phone. Default "ArchiveTune microG"; set your own in
+the patch's options. The name inside the app stays "ArchiveTune". Works on any ArchiveTune version.
+
+To install the patched app next to the official one, use the **Clone app** patch from Morphe's own patch bundle,
+which changes the package name (".morphe" is added by default). Cloned apps keep their own separate data.
+
 ### Requirements
 
 - ArchiveTune **16.1.0**, official release APK. Older versions are not supported (15.1.0 also has a bug that
@@ -120,6 +127,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | Disable forced updates | Sets `isMandatory` to false in the constructor of `AppUpdateRelease`, the only place the app stores it. Every forced-update screen, and the app's sticky "update required" lock, depends on that flag. `isUpdateAvailable` is untouched. |
 | Disable gatekeeper | Finds the network interceptor by its "Connection blocked by ArchiveTune Remote" message and overwrites the result of its `connectionBlocked.get()` check with false, so it always lets requests through. The `GATEKEEPER_ENABLED` switch itself is a build-time constant and does not exist in the compiled app. |
 | Always show playlist shuffle | Right after `YouTube.playlist()` builds the page's `PlaylistItem`, the extension checks it. If it has no shuffle option and is not a mix (`RD...`), it fills one in for the same playlist with YouTube Music's standard shuffle parameters. Other lists in the app are not touched. |
+| Custom app name | Sets the `android:label` of the app and of every launcher entry that used the app's label (ArchiveTune has one per selectable icon) to the chosen name. Manifest only, so it works on any version; the `app_name` string used inside the app is untouched. |
 
 Fingerprints match by names and string literals only. ArchiveTune's release builds are optimized by R8 (lambdas merged
 into switch classes, methods moved into unrelated classes, most of OkHttp stripped), so nothing depends on lambda
