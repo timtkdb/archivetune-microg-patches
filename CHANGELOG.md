@@ -1,3 +1,9 @@
+## [1.3.0-dev.5](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.3.0-dev.4...v1.3.0-dev.5) (2026-12-21)
+
+### ✨ New Features
+
+* add Custom app name patch (off by default, any version) ([a64511f](https://github.com/timtkdb/archivetune-microg-patches/commit/a64511f754a6d3e6938c5c9dabb8854260c9086d))
+
 ## [1.2.0](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.1.0...v1.2.0) (2026-12-14)
 
 ### ✨ New Features
