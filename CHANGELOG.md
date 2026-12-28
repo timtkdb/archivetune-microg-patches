@@ -1,3 +1,9 @@
+## [1.3.0-dev.6](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.3.0-dev.5...v1.3.0-dev.6) (2026-12-28)
+
+### ✨ New Features
+
+* add Log playback token redirects diagnostic patch (off by default) ([e425396](https://github.com/timtkdb/archivetune-microg-patches/commit/e4253966fe143eafdb454d80b48a6152b851a8b4))
+
 ## [1.3.0-dev.5](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.3.0-dev.4...v1.3.0-dev.5) (2026-12-21)
 
 ### ✨ New Features
