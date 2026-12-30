@@ -63,6 +63,18 @@ the patch's options. The name inside the app stays "ArchiveTune". Works on any A
 To install the patched app next to the official one, use the **Clone app** patch from Morphe's own patch bundle,
 which changes the package name (".morphe" is added by default). Cloned apps keep their own separate data.
 
+**Boost perceived shuffle speed** (off by default): ArchiveTune loads a whole YouTube playlist before it plays the
+first shuffled song. This starts a random song it has already loaded straight away, then loads and shuffles the rest
+behind it. Open the playlist before you tap Shuffle, or it works as before. You cannot skip that first song until the
+rest has loaded.
+
+Tip: for liked songs, shuffle from Liked in your library instead of YouTube's version of that playlist. It is already
+on your phone, so every song is shuffled straight away. It is as up to date as its last sync.
+
+**Show status messages**: shows a short message at the bottom of the screen when these patches do something, for
+example when you are being signed in again or when a boosted shuffle has finished loading. It does nothing on its own.
+Errors, such as microG missing, always show, with or without this patch.
+
 ### Requirements
 
 - ArchiveTune **16.1.0**, official release APK. Older versions are not supported (15.1.0 also has a bug that
@@ -129,6 +141,8 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | Disable forced updates | Sets `isMandatory` to false in the constructor of `AppUpdateRelease`, the only place the app stores it. Every forced-update screen, and the app's sticky "update required" lock, depends on that flag. `isUpdateAvailable` is untouched. |
 | Disable gatekeeper | Finds the network interceptor by its "Connection blocked by ArchiveTune Remote" message and overwrites the result of its `connectionBlocked.get()` check with false, so it always lets requests through. The `GATEKEEPER_ENABLED` switch itself is a build-time constant and does not exist in the compiled app. |
 | Always show playlist shuffle | Right after `YouTube.playlist()` builds the page's `PlaylistItem`, the extension checks it. If it has no shuffle option and is not a mix (`RD...`), it fills one in for the same playlist with YouTube Music's standard shuffle parameters. Other lists in the app are not touched. |
+| Boost perceived shuffle speed | Remembers the songs of the last three playlists the app loaded (`PlaylistPage`'s constructor) and fills in `YouTubePlaylistShuffleQueue.preloadItem`, which ArchiveTune leaves empty. The app already plays a queue's `preloadItem` at once and adds the rest behind it. The extension applies "Hide explicit" and "Hide video songs" to that song. |
+| Show status messages | Makes `StatusMessages.isEnabled()` in the extension return true. All the messages are Android toasts sent from there, so nothing in ArchiveTune is changed. |
 | Custom app name | Sets the `android:label` of the app and of every launcher entry that used the app's label (ArchiveTune has one per selectable icon) to the chosen name. Manifest only, so it works on any version; the `app_name` string used inside the app is untouched. |
 
 Fingerprints match by names and string literals only. ArchiveTune's release builds are optimized by R8 (lambdas merged
