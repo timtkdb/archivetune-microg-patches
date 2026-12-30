@@ -1,3 +1,9 @@
+## [1.3.0-dev.7](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.3.0-dev.6...v1.3.0-dev.7) (2026-12-30)
+
+### ✨ New Features
+
+* add Boost perceived shuffle speed and Show status messages patches ([a5fe771](https://github.com/timtkdb/archivetune-microg-patches/commit/a5fe771fc461a51bf052ff32a0607c7fae1bdc8c))
+
 ## [1.3.0-dev.6](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.3.0-dev.5...v1.3.0-dev.6) (2026-12-28)
 
 ### ✨ New Features

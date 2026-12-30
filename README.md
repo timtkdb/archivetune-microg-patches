@@ -102,9 +102,9 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.3.0-dev.6](https://github.com/timtkdb/archivetune-microg-patches/releases/tag/v1.3.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;8 patches total
+> **[v1.3.0-dev.7](https://github.com/timtkdb/archivetune-microg-patches/releases/tag/v1.3.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;10 patches total
 <details open>
-<summary>📦 ArchiveTune&nbsp;&nbsp;•&nbsp;&nbsp;8 patches</summary>
+<summary>📦 ArchiveTune&nbsp;&nbsp;•&nbsp;&nbsp;10 patches</summary>
 <br>
 
 **Package name:** `moe.rukamori.archivetune`
@@ -118,11 +118,13 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 |----------|----------------|-----------|
 | [Always show playlist shuffle](#always-show-playlist-shuffle) | Long playlists may take a while to start playing when shuffled.<br>Some YouTube playlists, such as your yearly Recap, open without a Shuffle button even though YouTube offers shuffle for them. This adds the missing Shuffle button. Mixes still play in order. |  |
 | [Automatic re-login](#automatic-re-login) | When your saved session stops working and ArchiveTune asks you to log in again, signs in again automatically with the microG account you used last time, without showing the account picker, and keeps your brand account selected. Falls back to the picker if microG needs you. |  |
+| [Boost perceived shuffle speed](#boost-perceived-shuffle-speed) | Shuffling a long YouTube playlist waits until the whole playlist has loaded. This starts a random song you have already loaded straight away, and the rest is loaded and shuffled behind it. Open the playlist first. You can't skip that first song until the rest has loaded.<br>For liked songs, shuffle from Liked in your library instead. That list is already on your phone, so every song is shuffled straight away. |  |
 | [Custom app name](#custom-app-name) | Changes the name shown under the app icon and in the system's app list, so the patched app is easy to tell apart from the official one on any phone. The name used inside the app is not changed. | • App name |
 | [Disable forced updates](#disable-forced-updates) | ArchiveTune locks you on its update screen once you are two or more versions behind. A patched app cannot install the official update over itself, so that screen is a dead end. This keeps the normal update notice but never makes an update mandatory. |  |
 | [Disable gatekeeper](#disable-gatekeeper) | ArchiveTune contains a "gatekeeper" that can cut off all of the app's internet access when its server does not approve the app (for example a modified or outdated build). It is switched off in current releases. This makes its network block do nothing, in case a future release switches it on. Not tied to one app version: it applies as long as the gatekeeper's error text stays the same. |  |
 | [Log playback token redirects](#log-playback-token-redirects) | Diagnostics only. For the "BotGuard request was redirected more than 5 times" error: writes each response of ArchiveTune's playback token requests to the system log (tag ATMicroG), with its status, where it redirects to (no query strings) and the names of cookies it sets (no values). Changes nothing else. Read it with: adb logcat -s ATMicroG |  |
 | [Show all brand accounts](#show-all-brand-accounts) | ArchiveTune's account switcher hides every account that YouTube reports as having no YouTube channel. Music-only brand accounts usually have none, so they never show up under "YouTube channels" in the account menu. This makes them show up. |  |
+| [Show status messages](#show-status-messages) | Shows a short message at the bottom of the screen when these patches do something, such as signing you in again or finishing loading a boosted shuffle. Does nothing on its own. Errors always show, with or without this. |  |
 | [Sign in with microG](#sign-in-with-microg) | Sign in with an account from microG (GmsCore) instead of typing a Google password. microG signs the login page in as the chosen account, then ArchiveTune's normal login flow runs, including YouTube Music's own main/brand account switcher. |  |
 
 </details>
