@@ -1,3 +1,9 @@
+## [1.3.0-dev.9](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.3.0-dev.8...v1.3.0-dev.9) (2026-12-31)
+
+### ✨ New Features
+
+* turn on Boost perceived shuffle speed by default ([fc211de](https://github.com/timtkdb/archivetune-microg-patches/commit/fc211de069ffae4abaac6e37b962406b59e219a2))
+
 ## [1.3.0-dev.8](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.3.0-dev.7...v1.3.0-dev.8) (2026-12-31)
 
 ### ✨ New Features
