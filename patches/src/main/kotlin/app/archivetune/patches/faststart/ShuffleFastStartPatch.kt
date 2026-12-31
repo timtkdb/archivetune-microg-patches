@@ -15,7 +15,7 @@ val shuffleFastStartPatch = patch(
         "playlist first. You can't skip that first song until the rest has loaded.\n" +
         "For liked songs, shuffle from Liked in your library instead. That list is already on your phone, so every " +
         "song is shuffled straight away.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_ARCHIVETUNE)
     dependsOn(archiveTuneExtensionPatch)

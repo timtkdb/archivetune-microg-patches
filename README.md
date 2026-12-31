@@ -63,7 +63,7 @@ the patch's options. The name inside the app stays "ArchiveTune". Works on any A
 To install the patched app next to the official one, use the **Clone app** patch from Morphe's own patch bundle,
 which changes the package name (".morphe" is added by default). Cloned apps keep their own separate data.
 
-**Boost perceived shuffle speed** (off by default): ArchiveTune loads a whole YouTube playlist before it plays the
+**Boost perceived shuffle speed** (on by default): ArchiveTune loads a whole YouTube playlist before it plays the
 first shuffled song. This starts a random song it has already loaded straight away, then loads and shuffles the rest
 behind it. Open the playlist before you tap Shuffle, or it works as before. You cannot skip that first song until the
 rest has loaded.
