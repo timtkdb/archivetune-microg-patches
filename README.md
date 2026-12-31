@@ -108,9 +108,9 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.3.0-dev.9](https://github.com/timtkdb/archivetune-microg-patches/releases/tag/v1.3.0-dev.9)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;11 patches total
+> **[v1.3.0](https://github.com/timtkdb/archivetune-microg-patches/releases/tag/v1.3.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;10 patches total
 <details open>
-<summary>📦 ArchiveTune&nbsp;&nbsp;•&nbsp;&nbsp;11 patches</summary>
+<summary>📦 ArchiveTune&nbsp;&nbsp;•&nbsp;&nbsp;10 patches</summary>
 <br>
 
 **Package name:** `moe.rukamori.archivetune`
@@ -129,7 +129,6 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | [Disable forced updates](#disable-forced-updates) | ArchiveTune locks you on its update screen once you are two or more versions behind. A patched app cannot install the official update over itself, so that screen is a dead end. This keeps the normal update notice but never makes an update mandatory. |  |
 | [Disable gatekeeper](#disable-gatekeeper) | ArchiveTune contains a "gatekeeper" that can cut off all of the app's internet access when its server does not approve the app (for example a modified or outdated build). It is switched off in current releases. This makes its network block do nothing, in case a future release switches it on. Not tied to one app version: it applies as long as the gatekeeper's error text stays the same. |  |
 | [Keep playback token cookies](#keep-playback-token-cookies) | For the "BotGuard request was redirected more than 5 times" error. Before playing, ArchiveTune visits youtube.com to make a playback token and throws away the cookies YouTube sets, so when Google's "unusual traffic" check lets it through, it gets sent straight back to the check. This keeps those youtube.com cookies in memory and sends them back on the next token requests, as a browser would. Your account and sign-in are not involved. |  |
-| [Log playback token redirects](#log-playback-token-redirects) | Diagnostics only. For the "BotGuard request was redirected more than 5 times" error: writes each response of ArchiveTune's playback token requests to the system log (tag ATMicroG), with its status, where it redirects to (no query strings) and the names of cookies it sets (no values). Changes nothing else. Read it with: adb logcat -s ATMicroG |  |
 | [Show all brand accounts](#show-all-brand-accounts) | ArchiveTune's account switcher hides every account that YouTube reports as having no YouTube channel. Music-only brand accounts usually have none, so they never show up under "YouTube channels" in the account menu. This makes them show up. |  |
 | [Show status messages](#show-status-messages) | Shows a short message at the bottom of the screen when these patches do something, such as signing you in again or finishing loading a boosted shuffle. Does nothing on its own. Errors always show, with or without this. |  |
 | [Sign in with microG](#sign-in-with-microg) | Sign in with an account from microG (GmsCore) instead of typing a Google password. microG signs the login page in as the chosen account, then ArchiveTune's normal login flow runs, including YouTube Music's own main/brand account switcher. |  |

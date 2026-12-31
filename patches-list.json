@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.3.0-dev.9",
+  "version": "1.3.0",
   "patches": [
     {
       "name": "Always show playlist shuffle",
@@ -180,33 +180,6 @@
     {
       "name": "Keep playback token cookies",
       "description": "For the \"BotGuard request was redirected more than 5 times\" error. Before playing, ArchiveTune visits youtube.com to make a playback token and throws away the cookies YouTube sets, so when Google's \"unusual traffic\" check lets it through, it gets sent straight back to the check. This keeps those youtube.com cookies in memory and sends them back on the next token requests, as a browser would. Your account and sign-in are not involved.",
-      "default": false,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "moe.rukamori.archivetune",
-          "name": "ArchiveTune",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#6750A4",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "16.1.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Log playback token redirects",
-      "description": "Diagnostics only. For the \"BotGuard request was redirected more than 5 times\" error: writes each response of ArchiveTune's playback token requests to the system log (tag ATMicroG), with its status, where it redirects to (no query strings) and the names of cookies it sets (no values). Changes nothing else. Read it with: adb logcat -s ATMicroG",
       "default": false,
       "category": null,
       "compatiblePackages": [
