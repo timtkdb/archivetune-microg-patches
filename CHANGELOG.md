@@ -1,3 +1,9 @@
+## [1.3.0-dev.8](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.3.0-dev.7...v1.3.0-dev.8) (2026-12-31)
+
+### ✨ New Features
+
+* add Keep playback token cookies patch (off by default) ([1b2e57d](https://github.com/timtkdb/archivetune-microg-patches/commit/1b2e57da4746820e058f9997ec3c818bf91e2986))
+
 ## [1.3.0-dev.7](https://github.com/timtkdb/archivetune-microg-patches/compare/v1.3.0-dev.6...v1.3.0-dev.7) (2026-12-30)
 
 ### ✨ New Features
