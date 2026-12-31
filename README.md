@@ -75,6 +75,12 @@ on your phone, so every song is shuffled straight away. It is as up to date as i
 example when you are being signed in again or when a boosted shuffle has finished loading. It does nothing on its own.
 Errors, such as microG missing, always show, with or without this patch.
 
+**Keep playback token cookies** (off by default): for the "BotGuard request was redirected more than 5 times" error.
+Before playing, ArchiveTune visits youtube.com to make a playback token, but throws away the cookies YouTube sets. When
+Google's "unusual traffic" check lets the request through, it does so with a cookie, so without it the app is sent
+straight back to the check until it gives up. This keeps youtube.com's cookies from those requests in memory (never
+saved or logged) and sends them back on the next token requests, as a browser would. Your account is not involved.
+
 ### Requirements
 
 - ArchiveTune **16.1.0**, official release APK. Older versions are not supported (15.1.0 also has a bug that
@@ -145,6 +151,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | Always show playlist shuffle | Right after `YouTube.playlist()` builds the page's `PlaylistItem`, the extension checks it. If it has no shuffle option and is not a mix (`RD...`), it fills one in for the same playlist with YouTube Music's standard shuffle parameters. Other lists in the app are not touched. |
 | Boost perceived shuffle speed | Remembers the songs of the last three playlists the app loaded (`PlaylistPage`'s constructor) and fills in `YouTubePlaylistShuffleQueue.preloadItem`, which ArchiveTune leaves empty. The app already plays a queue's `preloadItem` at once and adds the rest behind it. The extension applies "Hide explicit" and "Hide video songs" to that song. |
 | Show status messages | Makes `StatusMessages.isEnabled()` in the extension return true. All the messages are Android toasts sent from there, so nothing in ArchiveTune is changed. |
+| Keep playback token cookies | Reads the `Set-Cookie` headers of each response in `BotGuardHttp.outcomeOf` (youtube.com cookies only) and, right where `BotGuardHttp.fetch` sets its fixed `SOCS=CAE=` cookie for youtube.com requests, appends the kept ones to that value. In memory only; expired and deleted cookies are dropped. |
 | Custom app name | Sets the `android:label` of the app and of every launcher entry that used the app's label (ArchiveTune has one per selectable icon) to the chosen name. Manifest only, so it works on any version; the `app_name` string used inside the app is untouched. |
 
 Fingerprints match by names and string literals only. ArchiveTune's release builds are optimized by R8 (lambdas merged
